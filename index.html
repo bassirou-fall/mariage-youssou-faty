@@ -126,6 +126,24 @@ h2{font:400 clamp(44px,9vw,64px)/1.05 "Pinyon Script",cursive;margin:0 0 .25em;t
 </header>
 
 <style>
+.galsec{background:var(--bg);padding-top:24px}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.ph{flex:0 0 min(80vw,340px);aspect-ratio:3/4;scroll-snap-align:center;border-radius:150px 150px 12px 12px;border:1px solid var(--gold);background:linear-gradient(165deg,#6a1434,#2a0615);display:grid;place-items:center;align-content:center;gap:4px;color:var(--gold);overflow:hidden;text-align:center}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph b{font:400 46px/1 "Pinyon Script",cursive}
+.ph small{font-size:15px;color:var(--soft);font-style:italic}
+.galnav{display:flex;justify-content:center;gap:12px;margin-top:8px}
+</style>
+<section class="band galsec">
+  <div class="wrap">
+    <h2 class="gt">Nos souvenirs</h2>
+    <div class="gal" id="gal" tabindex="0" aria-label="Galerie de photos"></div>
+    <div class="galnav"><button class="btn" id="prev" aria-label="Photo précédente">‹</button><button class="btn" id="next" aria-label="Photo suivante">›</button></div>
+  </div>
+</section>
+
+<style>
 .verse{background:var(--bg);text-align:center}
 .ar{font:400 clamp(25px,6vw,34px)/2 "Amiri",serif;direction:rtl;margin:0}
 .tr{font-style:italic;color:var(--soft);max-width:600px;margin:14px auto 6px}
@@ -152,6 +170,7 @@ h2{font:400 clamp(44px,9vw,64px)/1.05 "Pinyon Script",cursive;margin:0 0 .25em;t
 .card h3{margin:6px 0 2px;font:600 26px/1.2 "Cormorant Garamond",serif}
 .card p{margin:0 0 18px;color:var(--soft)}
 .card .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.map{display:block;width:100%;height:220px;border:1px solid var(--gold);border-radius:16px;margin:0 0 18px;background:#2a0615}
 </style>
 <section class="band prog" id="programme">
   <div class="wrap" style="max-width:900px">
@@ -160,23 +179,7 @@ h2{font:400 clamp(44px,9vw,64px)/1.05 "Pinyon Script",cursive;margin:0 0 .25em;t
   </div>
 </section>
 
-<style>
-.galsec{background:var(--bg2)}
-.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:none}
-.gal::-webkit-scrollbar{display:none}
-.ph{flex:0 0 min(68vw,290px);aspect-ratio:3/4;scroll-snap-align:center;border-radius:150px 150px 12px 12px;border:1px solid var(--gold);background:linear-gradient(165deg,#6a1434,#2a0615);display:grid;place-items:center;align-content:center;gap:4px;color:var(--gold);overflow:hidden;text-align:center}
-.ph img{width:100%;height:100%;object-fit:cover}
-.ph b{font:400 46px/1 "Pinyon Script",cursive}
-.ph small{font-size:15px;color:var(--soft);font-style:italic}
-.galnav{display:flex;justify-content:center;gap:12px;margin-top:8px}
-</style>
-<section class="band galsec">
-  <div class="wrap">
-    <h2 class="gt">Nos souvenirs</h2>
-    <div class="gal" id="gal" tabindex="0" aria-label="Galerie de photos"></div>
-    <div class="galnav"><button class="btn" id="prev" aria-label="Photo précédente">‹</button><button class="btn" id="next" aria-label="Photo suivante">›</button></div>
-  </div>
-</section>
+
 
 <style>
 .dress{text-align:center;background:var(--bg)}
@@ -213,7 +216,7 @@ select option{color:#222}
 <section class="band rsvp" id="rsvp">
   <div class="wrap">
     <h2 class="gt">Confirmez votre présence</h2>
-    <p style="text-align:center;margin:0">Merci de nous répondre avant le <b>17 décembre</b>.</p>
+    
     <form id="f">
       <div class="row">
         <label>Votre nom<input id="nom" required autocomplete="name"></label>
@@ -236,6 +239,12 @@ footer .m{font:400 64px/1 "Pinyon Script",cursive}
 .petal{position:fixed;top:-30px;z-index:40;width:12px;height:16px;border-radius:60% 0 60% 0;pointer-events:none;animation:fall linear infinite;opacity:.8}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
 </style>
+<style>
+#mu{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:45;width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:rgba(26,4,16,.75);color:var(--gold);font-size:22px;cursor:pointer;display:none;place-items:center}
+#mu.on{animation:rot 6s linear infinite}
+</style>
+<audio id="au" src="musique.mp3" loop preload="auto"></audio>
+<button id="mu" aria-label="Couper ou remettre la musique">♪</button>
 <footer>
   <svg class="mand" data-m viewBox="-50 -50 100 100" aria-hidden="true"></svg>
   <div class="m gt">Youssou &amp; Faty</div>
@@ -248,10 +257,10 @@ const C={
   phone:"221786302153",
   target:new Date(2026,11,20,17,0),
   events:[
-    {ill:"henne",when:"Samedi 19",t:"19h00",title:"Henné Time",place:"Ndorong, Kaolack",url:"https://maps.app.goo.gl/2XS4HvD5pRuv7FvCA",s:"20261219T190000Z",e:"20261219T230000Z"},
-    {ill:"mosq",when:"Dimanche 20",t:"17h00",title:"Célébration du mariage",place:"Mosquée Penc Serigne Bassirou, Ndorong, Kaolack",url:"https://maps.app.goo.gl/tnGoPxQLJJkeuymFA",s:"20261220T170000Z",e:"20261220T190000Z"}
+    {ill:"henne",when:"Samedi 19",t:"19h00",title:"Henné Time",place:"Ndorong, Kaolack",url:"https://maps.app.goo.gl/2XS4HvD5pRuv7FvCA",geo:"14.1630158,-16.0799011",s:"20261219T190000Z",e:"20261219T230000Z"},
+    {ill:"mosq",when:"Dimanche 20",t:"17h00",title:"Célébration du mariage",place:"Mosquée Penc Serigne Bassirou, Ndorong, Kaolack",url:"https://maps.app.goo.gl/tnGoPxQLJJkeuymFA",geo:"14.1659716,-16.0759172",s:"20261220T170000Z",e:"20261220T190000Z"}
   ],
-  photos:[]
+  photos:["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg","photo6.jpg"]
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const G="#e2bd6e";
@@ -263,7 +272,11 @@ const env=document.getElementById("env"),box=env.querySelector(".envbox");
 const cols=["#e9b8b0","#f3d48c","#c43c64","#fff1d2"];
 for(let i=0;i<28;i++){const p=document.createElement("i");p.className="burst";const a=Math.random()*Math.PI*2,d=140+Math.random()*260;p.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-80}px;--r:${Math.random()*720-360}deg;background:${cols[i%4]};animation-delay:${.3+Math.random()*.4}s`;box.appendChild(p)}
 document.body.style.overflow="hidden";
-document.getElementById("seal").addEventListener("click",()=>{env.classList.add("open");document.body.style.overflow="";setTimeout(petals,1600)});
+const au=document.getElementById("au"),mu=document.getElementById("mu");let hasMu=false;
+au.addEventListener("canplay",()=>{hasMu=true},{once:true});
+const play=()=>{au.volume=.6;au.play().then(()=>{mu.style.display="grid";mu.classList.add("on")}).catch(()=>{})};
+mu.addEventListener("click",()=>{if(au.paused){play()}else{au.pause();mu.classList.remove("on")}});
+document.getElementById("seal").addEventListener("click",()=>{play();env.classList.add("open");document.body.style.overflow="";setTimeout(petals,1600)});
 
 const hero=document.getElementById("hero");
 for(let i=0;i<45;i++){const s=document.createElement("i");s.className="star";const z=Math.random()*2+1;s.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${Math.random()*65}%;animation-delay:${Math.random()*3.5}s`;hero.appendChild(s)}
@@ -279,14 +292,14 @@ const ILL={
   mosq:`<svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="${G}" stroke-width="1.6" stroke-linejoin="round"><path d="M38 100 V66 C38 46 52 36 60 30 C68 36 82 46 82 66 V100"/><path d="M28 100 V62 h10 M82 62 h10 V100"/><path d="M18 100 V40 M102 100 V40"/><path d="M14 42 h8 l-4 -12z M98 42 h8 l-4 -12z"/><path d="M60 30 v-10"/><path d="M8 100 h104"/><path d="M54 100 v-14 a6 6 0 0 1 12 0 v14"/></g><path d="M62 8 a6 6 0 1 0 4 10 a5 5 0 1 1 -4 -10z" fill="${G}"/></svg>`
 };
 const cal=e=>"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.title+" — Youssou & Faty")+"&dates="+e.s+"/"+e.e+"&location="+encodeURIComponent(e.place);
-document.getElementById("prog").innerHTML=C.events.map(e=>`<div class="card">${ILL[e.ill]}<div class="when">${esc(e.when)} déc.</div><h3>${esc(e.title)}</h3><p>${esc(e.t)} · ${esc(e.place)}</p><div class="acts"><a class="btn" href="${e.url}" target="_blank" rel="noopener">Itinéraire</a><a class="btn" href="${cal(e)}" target="_blank" rel="noopener">Ajouter à l'agenda</a></div></div>`).join("");
+document.getElementById("prog").innerHTML=C.events.map(e=>`<div class="card">${ILL[e.ill]}<div class="when">${esc(e.when)} déc.</div><h3>${esc(e.title)}</h3><p>${esc(e.t)} · ${esc(e.place)}</p><iframe class="map" title="Carte : ${esc(e.title)}" src="https://www.google.com/maps?q=${encodeURIComponent(e.geo)}&z=16&hl=fr&output=embed" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="acts"><a class="btn full" href="${e.url}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Voir l'itinéraire</a><a class="btn" href="${cal(e)}" target="_blank" rel="noopener">Ajouter à l'agenda</a></div></div>`).join("");
 
 const cd=document.getElementById("cd");
 const tick=()=>{let ms=C.target-new Date();if(ms<0)ms=0;cd.innerHTML=[["jours",864e5],["heures",36e5],["min",6e4],["sec",1e3]].map(([n,v])=>{const x=Math.floor(ms/v);ms-=x*v;return `<div><b>${String(x).padStart(2,"0")}</b><small>${n}</small></div>`}).join("")};
 tick();setInterval(tick,1000);
 
 const gal=document.getElementById("gal");
-gal.innerHTML=Array.from({length:Math.max(C.photos.length,5)},(_,i)=>C.photos[i]?`<div class="ph"><img src="${C.photos[i]}" alt="Youssou et Faty, photo ${i+1}"></div>`:`<div class="ph"><b>Y&amp;F</b><small>Photos bientôt</small></div>`).join("");
+gal.innerHTML=Array.from({length:C.photos.length},(_,i)=>C.photos[i]?`<div class="ph"><img src="${C.photos[i]}" alt="Youssou et Faty, photo ${i+1}" onerror="this.parentNode.remove()"></div>`:`<div class="ph"><b>Y&amp;F</b><small>Photos bientôt</small></div>`).join("");
 const step=d=>{const w=gal.querySelector(".ph").offsetWidth+16;gal.scrollBy({left:d*w,behavior:"smooth"})};
 document.getElementById("prev").addEventListener("click",()=>step(-1));
 document.getElementById("next").addEventListener("click",()=>step(1));
